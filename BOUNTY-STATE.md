@@ -32,13 +32,23 @@
   quotes. Disputed items (Hormuz tanker claims, F-16 loss) left out.
 
 ## Validation evidence
-- Two-run determinism: (to be recorded after final render)
-- Size/dimensions: 1024x1024 PNG, ~162 KiB ≤ 1 MiB
+- Two-run determinism: PASS — main.ts run twice to /tmp/out1 and /tmp/out2;
+  sha256 53fff4b65685b08a3cf4f75dec996efe0ad1c4aaea0e4e1ad8c6211a4a6c194a
+  identical to repo entry.png (2026-12-07 00:38 WIB).
+- Size/dimensions: PASS — 1024x1024 PNG, 165,124 bytes ≤ 1 MiB.
 - Image read back 2026-12-07 00:35 WIB: clean, no overlapping/clipped text;
   one fix applied (Hamas line added to the lead visual panel), re-rendered
-  and re-checked.
-- Kit check: (to be recorded)
-- Secrets grep: (to be recorded)
+  and re-checked at 00:37 WIB.
+- Kit check 2026-12-07 00:40 WIB (check-output.json in work dir, commit
+  ab783ae): competition_open PASS, snapshot PASS (9 files, 191,707 bytes),
+  license_osi PASS (MIT), entrypoint PASS (main.ts, node22). Overall
+  ok: false ONLY because transcripts_present fails — no bundle uploaded
+  yet; the parent bundles at submit time.
+- Bundle dry-run: 2 sessions found (this build session + parent session);
+  expected "0 usage rows" warning — parent attaches usage rows at submit.
+- Secrets grep: clean (no API key / private key / token / email in repo).
+- Repo: public, created 2026-12-06T17:34:18Z (after opening 16:16:18Z),
+  About set (description, homepage, topics makefun/ai-agents/bounties/growth).
 
 ## Risks
 - 317+ submissions already in; field will grow. 10 paid places, top prize
